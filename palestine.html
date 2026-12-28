@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<!-- html : contient toute la page. lang="fr" : la page est en français -->
+<html lang="fr">
+<!-- head : informations pour le navigateur, non affichées dans la page -->
+<head>
+  <!-- meta : réglages de la page : accents, taille de l'écran, description -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- title : nom affiché dans l'onglet du navigateur -->
+  <title>Palestine | Amir Gammar</title>
+  <meta name="description" content="Carte interactive de la Palestine : son histoire, ses villes et l'origine de leurs noms.">
+  <!-- link : relie la page à l'icône et au fichier CSS -->
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- script : charge le JavaScript. defer : le code attend que la page soit lue -->
+  <script src="js/main.js" defer></script>
+  <script src="js/palestine.js" defer></script>
+</head>
+<!-- body : tout le contenu visible -->
+<body>
+  <!-- a : lien vers une page, un fichier ou un autre site -->
+  <a class="skip" href="#contenu">Aller au contenu</a>
+
+  <!-- header : en-tête -->
+  <header class="header">
+    <a class="logo" href="index.html">
+      Amir Gammar
+      <!-- small : petit texte secondaire -->
+      <small>Génie informatique, IIT</small>
+    </a>
+    <!-- button : bouton cliquable -->
+    <button class="button menu-button" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+
+    <!-- nav : menu de navigation -->
+    <nav class="menu" id="menu" aria-label="Navigation principale">
+      <!-- aria-current="page" indique la page ouverte -->
+      <!-- ul : liste sans numéros -->
+      <ul class="menu-list">
+        <!-- li : un élément de la liste -->
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="education.html">Formation</a></li>
+        <li><a href="skills.html">Compétences</a></li>
+        <li><a href="experience.html">Expérience</a></li>
+        <li><a href="events.html">Événements</a></li>
+        <li><a href="courses.html">Cours et projets</a></li>
+        <li><a href="interests.html">Centres d’intérêt</a></li>
+        <li><a href="quiz.html">Quiz</a></li>
+        <li><a href="iit-testimonial.html">Témoignage IIT</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="palestine.html" aria-current="page">Palestine</a></li>
+      </ul>
+      <ul class="social">
+        <li>
+          <a href="https://www.linkedin.com/in/amir-gammar-4281093a5/" target="_blank" rel="noopener">
+            <!-- img : image. alt décrit l'image si elle ne s'affiche pas -->
+            <img src="assets/images/icones/linkedin.svg" alt="" width="18" height="18">
+            <!-- span : petit morceau de texte -->
+            <span>LinkedIn</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://github.com/IBenK28" target="_blank" rel="noopener">
+            <img src="assets/images/icones/github.svg" alt="" width="18" height="18">
+            <span>GitHub</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- div : bloc qui regroupe des éléments -->
+  <div class="page">
+    <!-- main : contenu principal, unique dans chaque page -->
+    <main id="contenu">
+      <!-- section : une partie de la page -->
+      <section class="palestine">
+        <!-- h1 : titre principal de la page -->
+        <h1>Palestine</h1>
+
+        <!-- figure : image avec une légende possible -->
+        <figure class="palestine-map">
+          <!-- viewBox : taille du dessin. L'image s'agrandit ou se réduit sans devenir floue -->
+          <!-- svg : dessin fait avec du code -->
+          <svg viewBox="0 0 604 904" role="group" aria-label="Carte de la Palestine avec 21 villes">
+            <!-- path : une ligne ou une forme libre -->
+            <path class="land" id="land" d="M172 479 L188 464 L192 457 L201 450 L205 443 L219 428 L226 418 L252 375 L272 333 L278 313 L278 308 L281 306 L296 258 L316 157 L318 136 L319 132 L322 130 L328 133 L333 133 L340 126 L343 115 L343 113 L341 111 L343 94 L346 83 L346 78 L348 74 L364 75 L368 72 L373 73 L383 71 L387 73 L392 81 L395 81 L415 74 L421 74 L427 60 L429 43 L435 30 L437 30 L442 36 L445 39 L451 37 L456 38 L458 60 L452 76 L451 82 L448 82 L442 90 L448 98 L447 111 L445 115 L452 125 L452 145 L451 150 L444 160 L446 167 L437 176 L439 180 L438 183 L440 194 L437 198 L437 203 L441 209 L437 213 L439 217 L435 225 L436 227 L434 229 L438 237 L436 239 L436 247 L438 250 L437 257 L439 264 L437 267 L439 269 L436 282 L437 286 L434 288 L435 291 L432 297 L433 302 L431 305 L429 309 L430 319 L434 335 L430 340 L434 358 L432 363 L436 375 L430 382 L421 404 L418 420 L416 458 L409 474 L410 481 L405 491 L408 503 L413 514 L414 520 L413 526 L404 544 L403 558 L400 562 L393 570 L390 575 L389 590 L382 600 L379 614 L368 637 L355 680 L355 685 L359 695 L355 706 L352 722 L352 729 L356 742 L356 750 L353 757 L344 770 L338 795 L337 814 L328 839 L326 857 L321 867 L318 881 L310 894 L305 894 L300 881 L298 876 L299 860 L294 837 L277 791 L276 775 L250 699 L236 684 L237 668 L231 657 L231 647 L227 629 L197 551 L177 487Z"/>
+            <!-- Lac de Tibériade, puis les deux parties de la mer Morte -->
+            <path class="lake" d="M452 125 L451 141 L452 146 L451 146 L451 150 L444 158 L440 158 L438 149 L435 146 L428 135 L430 128 L436 121 L443 117 L447 118 L450 121Z"/>
+            <path class="lake" d="M436 375 L442 378 L442 383 L436 427 L439 443 L434 469 L434 474 L427 480 L426 480 L425 477 L427 466 L423 466 L414 476 L408 475 L407 471 L404 450 L406 442 L404 433 L408 421 L407 410 L420 383 L426 377ZM420 502 L430 507 L431 511 L426 518 L428 525 L420 530 L409 528 L406 527 L403 517 L398 510 L397 502 L400 496 L406 497 L410 492Z"/>
+            <!-- Cisjordanie, puis bande de Gaza -->
+            <path class="border" d="M325 329 L327 327 L327 319 L329 317 L325 301 L325 294 L320 279 L320 276 L329 266 L330 261 L326 258 L327 248 L328 245 L332 243 L336 223 L340 216 L357 206 L365 198 L368 198 L380 205 L398 205 L404 209 L407 227 L437 234 L438 238 L437 236 L435 238 L438 250 L437 257 L439 264 L437 268 L439 268 L436 282 L437 286 L434 288 L435 291 L432 297 L434 302 L431 305 L429 309 L430 319 L434 334 L430 340 L435 358 L432 363 L437 375 L430 382 L421 404 L418 420 L417 438 L404 439 L392 445 L371 463 L360 467 L336 467 L314 471 L308 470 L304 467 L302 459 L313 437 L315 417 L319 410 L323 406 L339 395 L352 383 L357 382 L363 386 L368 385 L374 388 L379 379 L377 374 L379 370 L377 365 L379 361 L377 360 L378 359 L376 357 L373 358 L371 349 L368 350 L370 363 L363 362 L364 365 L350 362 L343 355 L339 355 L330 361 L323 360 L327 355 L334 353 L335 343 L334 339 L329 337 L329 334Z"/>
+            <path class="border" d="M227 417 L241 427 L205 460 L200 468 L201 484 L181 502 L177 487 L172 478 L188 464 L192 457 L201 450 L205 443 L219 428Z"/>
+
+            <!-- Une ville : deux zones invisibles à cliquer (nom et point), un trait, un point et le nom.
+                 data-city est lu par palestine.js -->
+            <a class="city" href="#text" data-city="acre">
+              <!-- rect : un rectangle du dessin -->
+              <rect class="zone" x="0" y="65" width="140" height="38"/>
+              <!-- circle : un cercle du dessin -->
+              <circle class="zone" cx="343" cy="110" r="10"/>
+              <path d="M339 106L317 84H140"/>
+              <circle cx="343" cy="110" r="5"/>
+              <!-- text : un texte dans le dessin -->
+              <text x="134" y="91" text-anchor="end">Acre</text>
+            </a>
+            <a class="city" href="#text" data-city="haifa">
+              <rect class="zone" x="0" y="105" width="140" height="38"/>
+              <circle class="zone" cx="328" cy="136" r="10"/>
+              <path d="M324 132L316 124H140"/>
+              <circle cx="328" cy="136" r="5"/>
+              <text x="134" y="131" text-anchor="end">Haïfa</text>
+            </a>
+            <a class="city" href="#text" data-city="tulkarem">
+              <rect class="zone" x="0" y="201" width="140" height="38"/>
+              <circle class="zone" cx="333" cy="251" r="10"/>
+              <path d="M329 247L302 220H140"/>
+              <circle cx="333" cy="251" r="5"/>
+              <text x="134" y="227" text-anchor="end">Tulkarem</text>
+            </a>
+            <a class="city" href="#text" data-city="qalqilya">
+              <rect class="zone" x="0" y="241" width="140" height="38"/>
+              <circle class="zone" cx="322" cy="278" r="10"/>
+              <path d="M318 274L304 260H140"/>
+              <circle cx="322" cy="278" r="5"/>
+              <text x="134" y="267" text-anchor="end">Qalqilya</text>
+            </a>
+            <a class="city" href="#text" data-city="jaffa">
+              <rect class="zone" x="0" y="281" width="140" height="38"/>
+              <circle class="zone" cx="279" cy="310" r="10"/>
+              <path d="M275 306L269 300H140"/>
+              <circle cx="279" cy="310" r="5"/>
+              <text x="134" y="307" text-anchor="end">Jaffa</text>
+            </a>
+            <a class="city" href="#text" data-city="lydda">
+              <rect class="zone" x="0" y="321" width="140" height="38"/>
+              <circle class="zone" cx="306" cy="334" r="10"/>
+              <path d="M302 338L300 340H140"/>
+              <circle cx="306" cy="334" r="5"/>
+              <text x="134" y="347" text-anchor="end">Lydda</text>
+            </a>
+            <a class="city" href="#text" data-city="gaza">
+              <rect class="zone" x="0" y="365" width="140" height="38"/>
+              <circle class="zone" cx="224" cy="435" r="10"/>
+              <path d="M220 431L173 384H140"/>
+              <circle cx="224" cy="435" r="5"/>
+              <text x="134" y="391" text-anchor="end">Gaza</text>
+            </a>
+            <a class="city" href="#text" data-city="deir">
+              <rect class="zone" x="0" y="405" width="140" height="38"/>
+              <circle class="zone" cx="202" cy="454" r="10"/>
+              <path d="M198 450L172 424H140"/>
+              <circle cx="202" cy="454" r="5"/>
+              <text x="134" y="431" text-anchor="end">Deir al-Balah</text>
+            </a>
+            <a class="city" href="#text" data-city="khan">
+              <rect class="zone" x="0" y="445" width="140" height="38"/>
+              <circle class="zone" cx="193" cy="472" r="10"/>
+              <path d="M189 468L185 464H140"/>
+              <circle cx="193" cy="472" r="5"/>
+              <text x="134" y="471" text-anchor="end">Khan Younès</text>
+            </a>
+            <a class="city" href="#text" data-city="rafah">
+              <rect class="zone" x="0" y="485" width="140" height="38"/>
+              <circle class="zone" cx="180" cy="482" r="10"/>
+              <path d="M176 486L158 504H140"/>
+              <circle cx="180" cy="482" r="5"/>
+              <text x="134" y="511" text-anchor="end">Rafah</text>
+            </a>
+            <a class="city" href="#text" data-city="safed">
+              <rect class="zone" x="480" y="65" width="124" height="38"/>
+              <circle class="zone" cx="424" cy="102" r="10"/>
+              <path d="M428 98L442 84H480"/>
+              <circle cx="424" cy="102" r="5"/>
+              <text x="486" y="91">Safed</text>
+            </a>
+            <a class="city" href="#text" data-city="tiberiade">
+              <rect class="zone" x="480" y="105" width="124" height="38"/>
+              <circle class="zone" cx="431" cy="141" r="10"/>
+              <path d="M435 137L448 124H480"/>
+              <circle cx="431" cy="141" r="5"/>
+              <text x="486" y="131">Tibériade</text>
+            </a>
+            <a class="city" href="#text" data-city="nazareth">
+              <rect class="zone" x="480" y="143" width="124" height="38"/>
+              <circle class="zone" cx="386" cy="162" r="10"/>
+              <path d="M391 162H480"/>
+              <circle cx="386" cy="162" r="5"/>
+              <text x="486" y="169">Nazareth</text>
+            </a>
+            <a class="city" href="#text" data-city="jenine">
+              <rect class="zone" x="480" y="185" width="124" height="38"/>
+              <circle class="zone" cx="386" cy="217" r="10"/>
+              <path d="M390 213L399 204H480"/>
+              <circle cx="386" cy="217" r="5"/>
+              <text x="486" y="211">Jénine</text>
+            </a>
+            <a class="city" href="#text" data-city="naplouse">
+              <rect class="zone" x="480" y="231" width="124" height="38"/>
+              <circle class="zone" cx="377" cy="271" r="10"/>
+              <path d="M381 267L398 250H480"/>
+              <circle cx="377" cy="271" r="5"/>
+              <text x="486" y="257">Naplouse</text>
+            </a>
+            <a class="city" href="#text" data-city="ramallah">
+              <rect class="zone" x="480" y="281" width="124" height="38"/>
+              <circle class="zone" cx="367" cy="345" r="10"/>
+              <path d="M371 341L412 300H480"/>
+              <circle cx="367" cy="345" r="5"/>
+              <text x="486" y="307">Ramallah</text>
+            </a>
+            <a class="city" href="#text" data-city="jericho">
+              <rect class="zone" x="480" y="321" width="124" height="38"/>
+              <circle class="zone" cx="417" cy="354" r="10"/>
+              <path d="M421 350L431 340H480"/>
+              <circle cx="417" cy="354" r="5"/>
+              <text x="486" y="347">Jéricho</text>
+            </a>
+            <a class="city" href="#text" data-city="jerusalem">
+              <rect class="zone" x="480" y="361" width="124" height="38"/>
+              <circle class="zone" cx="373" cy="372" r="10"/>
+              <path d="M377 376L381 380H480"/>
+              <circle cx="373" cy="372" r="5"/>
+              <text x="486" y="387">Jérusalem</text>
+            </a>
+            <a class="city" href="#text" data-city="bethleem">
+              <rect class="zone" x="480" y="401" width="124" height="38"/>
+              <circle class="zone" cx="367" cy="389" r="10"/>
+              <path d="M371 393L398 420H480"/>
+              <circle cx="367" cy="389" r="5"/>
+              <text x="486" y="427">Bethléem</text>
+            </a>
+            <a class="city" href="#text" data-city="hebron">
+              <rect class="zone" x="480" y="441" width="124" height="38"/>
+              <circle class="zone" cx="346" cy="429" r="10"/>
+              <path d="M350 433L377 460H480"/>
+              <circle cx="346" cy="429" r="5"/>
+              <text x="486" y="467">Hébron</text>
+            </a>
+            <a class="city" href="#text" data-city="beersheba">
+              <rect class="zone" x="480" y="485" width="124" height="38"/>
+              <circle class="zone" cx="287" cy="492" r="10"/>
+              <path d="M291 496L299 504H480"/>
+              <circle cx="287" cy="492" r="5"/>
+              <text x="486" y="511">Beersheba</text>
+            </a>
+          </svg>
+          <!-- figcaption : légende de l'image -->
+          <figcaption>
+            Contour : la Palestine sous mandat britannique, jusqu’en 1948.
+            Pointillés : la Cisjordanie et la bande de Gaza, occupées en 1967.
+          </figcaption>
+        </figure>
+
+        <!-- aria-live : un lecteur d'écran lit le nouveau texte quand il change -->
+        <div class="palestine-text" id="text" aria-live="polite">
+          <!-- Texte affiché à l'ouverture de la page -->
+          <div id="help">
+            <!-- p : paragraphe -->
+            <p>Passez la souris sur la carte pour lire l’histoire de la Palestine.</p>
+            <p>Cliquez sur une ville pour découvrir l’origine de son nom et ce qui la rend connue.</p>
+          </div>
+
+          <!-- Texte affiché au survol de la carte. hidden : caché au début -->
+          <!-- article : contenu complet qui se comprend seul -->
+          <article id="history" hidden>
+            <p>
+              La Palestine se trouve entre la mer Méditerranée et le Jourdain. En arabe, on dit Filastin.
+              Son nom vient des Philistins, un peuple de la côte. L’historien grec Hérodote l’écrit déjà
+              au Ve siècle av. J.-C.
+            </p>
+            <!-- h2 : titre d'une partie -->
+            <h2>L’occupation</h2>
+            <!-- ol : liste ordonnée : l'ordre compte -->
+            <ol class="dates">
+              <li>
+                <!-- time : date que le navigateur peut comprendre -->
+                <time datetime="1917">1917</time>
+                <p>L’armée britannique prend la Palestine à l’Empire ottoman. Le Royaume-Uni l’administre jusqu’en 1948, sous mandat de la Société des Nations.</p>
+              </li>
+              <li>
+                <time datetime="1948">1948</time>
+                <p>Israël est créé. C’est la Nakba, « la catastrophe » : plus de la moitié de la population arabe palestinienne fuit ou est expulsée. Israël contrôle 77 % du territoire.</p>
+              </li>
+              <li>
+                <time datetime="1967">1967</time>
+                <p>Israël occupe le reste : la Cisjordanie, Jérusalem-Est et la bande de Gaza.</p>
+              </li>
+              <li>
+                <time datetime="2024">2024</time>
+                <p>La Cour internationale de Justice juge cette occupation illégale. Elle continue aujourd’hui.</p>
+              </li>
+            </ol>
+          </article>
+
+          <!-- Texte d'une ville : palestine.js le remplit après un clic -->
+          <article id="city" hidden>
+            <h2 id="city-name">Ville</h2>
+            <!-- lang="ar" : texte en arabe. dir="rtl" : il se lit de droite à gauche -->
+            <p class="arabic" id="city-arabic" lang="ar" dir="rtl"></p>
+            <p class="place" id="city-place"></p>
+            <!-- h3 : sous-titre -->
+            <h3>D’où vient son nom</h3>
+            <p id="city-origin"></p>
+            <h3>Ce qui la rend connue</h3>
+            <p id="city-known"></p>
+            <button class="button" id="history-button" type="button">Revenir à l’histoire</button>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Sources</h2>
+        <ul class="list">
+          <li>Histoire : <a href="https://www.un.org/unispal/history" target="_blank" rel="noopener">Nations unies, la question de Palestine</a> (en anglais)</li>
+          <li>Sites classés : <a href="https://whc.unesco.org/en/statesparties/ps" target="_blank" rel="noopener">UNESCO, patrimoine mondial en Palestine</a> (en anglais)</li>
+          <li>Origine des noms : <a href="https://en.wikipedia.org/wiki/Timeline_of_the_name_Palestine" target="_blank" rel="noopener">Wikipédia, le nom Palestine</a> et les articles de chaque ville (en anglais)</li>
+          <li>Contour de la carte : <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>, données libres</li>
+        </ul>
+      </section>
+
+      <a class="next" href="index.html">
+        <span>Retour au début</span>
+        <!-- strong : texte important -->
+        <strong>Accueil</strong>
+      </a>
+    </main>
+
+    <!-- footer : pied de page -->
+    <footer class="footer">
+      <p>© 2026 Amir Gammar, Sfax</p>
+      <p>Mini-projet de Programmation web I, IIT, 2026–2027</p>
+    </footer>
+  </div>
+</body>
+</html>

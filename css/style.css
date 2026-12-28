@@ -1,0 +1,1918 @@
+/* ==========================================================================
+   Portfolio d'Amir Gammar - feuille de style commune aux 11 pages
+
+   Sommaire
+   1.  Police et variables
+   2.  Styles de base
+   3.  Structure générale (barre latérale, contenu, pied de page)
+   4.  Éléments réutilisables (boutons, cartes, listes, schémas)
+   5.  Accueil
+   6.  Formation
+   7.  Compétences
+   8.  Expérience, cours et projets
+   9.  Centres d'intérêt
+   10. Palestine
+   11. Quiz
+   12. Contact
+   13. Témoignage
+   14. Adaptation aux écrans (responsive)
+   15. Préférence « moins d'animations »
+   ========================================================================== */
+
+
+/* 1. Police et variables
+   ========================================================================== */
+
+/* Charge la police Mona Sans depuis le dossier assets/fonts */
+@font-face {
+  font-family: "Mona Sans";
+  src: url("../assets/fonts/mona-sans.woff2") format("woff2");
+  font-weight: 200 900;
+  font-stretch: 75% 125%;
+  font-display: swap;
+}
+
+/* Variables : couleurs, police et espaces utilisés dans tout le fichier */
+:root {
+  /* Couleurs : charbon, gris clair et un seul accent, le cuivre des circuits */
+  --color-bg: #151617;
+  --color-surface: #1c1e1f;
+  --color-surface-hover: #242728;
+  --color-line: #323637;
+  --color-text: #f1f0ee;
+  --color-muted: #aaafb0;
+  --color-accent: #dc9062;
+  --color-accent-light: #eeb08a;
+  --color-success: #93c49e;
+  --color-error: #ee8d84;
+
+  /* Typographie */
+  --font-main: "Mona Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-code: ui-monospace, "SF Mono", Consolas, "Liberation Mono", monospace;
+
+  /* Espacements */
+  --space-xs: 0.5rem;
+  --space-s: 1rem;
+  --space-m: 1.5rem;
+  --space-l: 2.5rem;
+  --space-xl: 5rem;
+
+  /* Divers */
+  --radius: 6px;
+  --sidebar-width: 15.5rem;
+  --transition: 180ms ease;
+}
+
+
+/* 2. Styles de base
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Réglages généraux de la page */
+html {
+  color-scheme: dark;
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+/* Fond, couleur et taille du texte */
+body {
+  margin: 0;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-main);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+/* Les trois niveaux de titres */
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-weight: 600;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+/* Titre principal */
+h1 {
+  font-size: clamp(2.125rem, 5vw, 3.5rem);
+  font-stretch: 120%;
+  letter-spacing: -0.02em;
+}
+
+/* Titre de partie */
+h2 {
+  font-size: clamp(1.375rem, 2.4vw, 1.75rem);
+  font-stretch: 115%;
+  letter-spacing: -0.01em;
+}
+
+/* Sous-titre */
+h3 {
+  font-size: 1.1875rem;
+  font-stretch: 108%;
+}
+
+/* Paragraphes */
+p {
+  margin: 0 0 var(--space-s);
+  max-width: 65ch;
+  text-wrap: pretty;
+}
+
+/* Le dernier paragraphe n'a pas d'espace en dessous */
+p:last-child {
+  margin-bottom: 0;
+}
+
+/* Liens */
+a {
+  color: var(--color-accent-light);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: color var(--transition);
+}
+
+/* Lien survolé par la souris */
+a:hover {
+  color: var(--color-text);
+}
+
+/* Une image ne dépasse jamais la largeur de son bloc */
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Enlève les marges du navigateur */
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+  padding: 0;
+}
+
+/* Enlève les puces et les numéros des listes */
+ul,
+ol {
+  list-style: none;
+}
+
+/* Code affiché dans le texte */
+code {
+  font-family: var(--font-code);
+  font-size: 0.92em;
+}
+
+/* Le contour au clavier reste toujours visible */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* L'attribut hidden doit gagner sur les display définis plus bas */
+[hidden] {
+  display: none !important;
+}
+
+/* Lien « Aller au contenu », visible seulement au clavier */
+.skip {
+  position: fixed;
+  top: var(--space-s);
+  left: var(--space-s);
+  z-index: 20;
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius);
+  background-color: var(--color-accent);
+  color: var(--color-bg);
+  transform: translateY(-200%);
+}
+
+/* Le lien apparaît quand on appuie sur Tab */
+.skip:focus {
+  transform: none;
+}
+
+
+/* 3. Structure générale
+   ========================================================================== */
+
+/* Transition douce entre deux pages (navigateurs récents, ignorée ailleurs) */
+@view-transition {
+  navigation: auto;
+}
+
+/* En-tête : barre fixe à gauche de l'écran */
+.header {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  width: var(--sidebar-width);
+  padding: var(--space-l) var(--space-m) var(--space-m);
+  overflow-y: auto;
+  border-right: 1px solid var(--color-line);
+  background-color: var(--color-bg);
+  view-transition-name: header;
+}
+
+/* Nom en haut du menu */
+.logo {
+  display: block;
+  color: var(--color-text);
+  font-size: 1.1875rem;
+  font-weight: 600;
+  font-stretch: 120%;
+  line-height: 1.3;
+  text-decoration: none;
+}
+
+/* Petit texte sous le nom */
+.logo small {
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+  font-weight: 400;
+  font-stretch: 100%;
+}
+
+/* Le bouton « Menu » n'apparaît que sur tablette et mobile (section 14) */
+.header .menu-button {
+  display: none;
+}
+
+/* Menu : les liens en haut, LinkedIn et GitHub en bas */
+.menu {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-l);
+  margin-top: var(--space-l);
+}
+
+/* Lien du menu */
+.menu a {
+  display: block;
+  margin-inline: -0.75rem;
+  padding: 0.45rem 0.75rem;
+  border-radius: var(--radius);
+  color: var(--color-muted);
+  font-size: 1rem;
+  text-decoration: none;
+  transition: color var(--transition), background-color var(--transition);
+}
+
+/* Lien du menu survolé */
+.menu a:hover {
+  background-color: var(--color-surface);
+  color: var(--color-text);
+}
+
+/* aria-current="page" est écrit dans le HTML de chaque page */
+.menu a[aria-current="page"] {
+  background-color: var(--color-surface-hover);
+  color: var(--color-accent-light);
+  font-weight: 600;
+}
+
+/* Contenu de la page, décalé pour laisser la place au menu */
+.page {
+  margin-left: var(--sidebar-width);
+}
+
+/* Largeur maximale du contenu et du pied de page */
+main,
+.footer {
+  width: 100%;
+  max-width: 70rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 5vw, 4.5rem);
+}
+
+/* Espace en haut et en bas du contenu */
+main {
+  padding-block: clamp(2.5rem, 7vw, 5.5rem) var(--space-xl);
+  animation: appear 450ms ease-out;
+}
+
+/* Animation : le contenu apparaît en montant légèrement */
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* Titre et phrase d'introduction de chaque page */
+.intro {
+  margin-bottom: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+/* Phrase d'introduction */
+.intro p {
+  margin-top: var(--space-m);
+  color: var(--color-muted);
+  font-size: clamp(1.125rem, 1.6vw, 1.3125rem);
+  line-height: 1.55;
+  max-width: 56ch;
+}
+
+/* Une partie de la page */
+.section {
+  margin-top: var(--space-xl);
+}
+
+/* La première partie est déjà espacée par .intro */
+.intro + .section {
+  margin-top: 0;
+}
+
+/* Titre d'une partie */
+.section > h2 {
+  margin-bottom: var(--space-m);
+}
+
+/* Phrase juste après le titre d'une partie */
+.section > h2 + p {
+  margin-bottom: var(--space-l);
+  color: var(--color-muted);
+}
+
+/* Lien vers la page suivante, en bas de chaque page */
+.next {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-m);
+  margin-top: var(--space-xl);
+  padding-block: var(--space-m);
+  border-block: 1px solid var(--color-line);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+/* Texte « Page suivante » */
+.next span {
+  color: var(--color-muted);
+}
+
+/* Nom de la page suivante */
+.next strong {
+  font-size: 1.1875rem;
+  font-weight: 600;
+  font-stretch: 110%;
+}
+
+/* Flèche ajoutée après le nom */
+.next strong::after {
+  content: "→";
+  display: inline-block;
+  margin-left: 0.75rem;
+  color: var(--color-accent);
+  transition: transform var(--transition);
+}
+
+/* La flèche avance quand on survole le lien */
+.next:hover strong::after {
+  transform: translateX(6px);
+}
+
+/* Pied de page */
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-xs) var(--space-m);
+  padding-bottom: var(--space-l);
+  color: var(--color-muted);
+  font-size: 0.9375rem;
+}
+
+/* Textes du pied de page */
+.footer p {
+  margin: 0;
+}
+
+
+/* 4. Éléments réutilisables
+   ========================================================================== */
+
+/* Bouton simple */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3rem;
+  padding: 0.65rem 1.35rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background-color: transparent;
+  color: var(--color-text);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--transition), border-color var(--transition),
+    color var(--transition);
+}
+
+/* Bouton survolé */
+.button:hover {
+  border-color: var(--color-accent);
+  color: var(--color-text);
+}
+
+/* Bouton principal, en couleur */
+.button-main {
+  border-color: var(--color-accent);
+  background-color: var(--color-accent);
+  color: var(--color-bg);
+}
+
+/* Bouton principal survolé */
+.button-main:hover {
+  border-color: var(--color-accent-light);
+  background-color: var(--color-accent-light);
+  color: var(--color-bg);
+}
+
+/* Groupe de boutons côte à côte */
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* Liens LinkedIn et GitHub avec icône */
+.social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem var(--space-m);
+}
+
+/* Un lien social */
+.social a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding-block: 0.4rem;
+  color: var(--color-muted);
+  font-size: 1rem;
+  text-decoration: none;
+}
+
+/* Lien social survolé */
+.social a:hover {
+  color: var(--color-text);
+}
+
+/* Icône du lien */
+.social img {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+/* Cartes */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-m);
+}
+
+/* Une carte */
+.card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background-color: var(--color-surface);
+  transition: border-color var(--transition), background-color var(--transition);
+}
+
+/* Carte survolée */
+.card:hover {
+  border-color: #4a4f51;
+  background-color: var(--color-surface-hover);
+}
+
+/* Image en haut de la carte */
+.card img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+  border-bottom: 1px solid var(--color-line);
+}
+
+/* Texte de la carte */
+.card-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: var(--space-m);
+}
+
+/* Paragraphes de la carte */
+.card-text p {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+/* Liste de technologies */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  align-content: flex-start;
+  gap: 0.5rem;
+}
+
+/* Une technologie de la liste */
+.tags li {
+  padding: 0.2rem 0.7rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  font-size: 0.9375rem;
+}
+
+/* Liste « intitulé : valeur » */
+.infos {
+  display: grid;
+  gap: 0.9rem;
+}
+
+/* Intitulé, par exemple « Lieu » */
+.infos dt {
+  color: var(--color-muted);
+  font-size: 0.9375rem;
+}
+
+/* Valeur, par exemple « Sfax » */
+.infos dd {
+  font-weight: 500;
+}
+
+/* Bloc avec le texte à gauche et un schéma à droite */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 24rem);
+  align-items: center;
+  gap: var(--space-l) clamp(2rem, 5vw, 4rem);
+  padding-block: var(--space-l);
+  border-top: 1px solid var(--color-line);
+}
+
+/* Titre du bloc */
+.split h2,
+.split h3 {
+  margin-bottom: var(--space-s);
+}
+
+/* Texte du bloc */
+.split p {
+  color: var(--color-muted);
+}
+
+/* Légende du schéma */
+.split figcaption {
+  margin-top: 0.75rem;
+  color: var(--color-muted);
+  font-size: 0.9375rem;
+}
+
+/* Schémas dessinés en SVG directement dans la page */
+.diagram {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Rectangles des schémas */
+.diagram rect {
+  fill: var(--color-surface);
+  stroke: #565c5e;
+}
+
+/* Rectangle mis en avant */
+.diagram .orange {
+  stroke: var(--color-accent);
+}
+
+/* Lignes et flèches */
+.diagram path {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 1.5;
+}
+
+/* Textes des schémas */
+.diagram text {
+  fill: var(--color-text);
+  font-family: var(--font-main);
+  font-size: 15px;
+  text-anchor: middle;
+}
+
+/* Points des schémas */
+.diagram circle {
+  fill: var(--color-accent);
+}
+
+/* Piste du schéma sim racing : un trait large, posé sur un trait un peu plus large */
+.diagram .road-edge {
+  stroke: #565c5e;
+  stroke-width: 58;
+}
+
+/* Surface de la piste */
+.diagram .road {
+  stroke: var(--color-surface);
+  stroke-width: 55;
+}
+
+
+/* 5. Accueil
+   ========================================================================== */
+
+/* Haut de la page d'accueil : texte à gauche, photo à droite */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 18.5rem);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4rem);
+}
+
+/* Le nom en très grand */
+.hero h1 {
+  font-size: clamp(3.25rem, 8vw, 6rem);
+  font-stretch: 125%;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+}
+
+/* Titre professionnel sous le nom */
+.subtitle {
+  margin: var(--space-m) 0;
+  color: var(--color-accent-light);
+  font-size: clamp(1.125rem, 1.8vw, 1.375rem);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+/* Espace autour des boutons */
+.hero .buttons {
+  margin-block: var(--space-l) var(--space-m);
+}
+
+/* Photo au format portrait */
+.photo img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 55% center;
+  border-radius: var(--radius);
+}
+
+/* Plan du site dessiné comme le plan d'un processeur.
+   Le cadre extérieur porte les « broches », chaque bloc est une page. */
+.map {
+  --pin: #4a4f51;
+  padding: 14px;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 9px, var(--pin) 9px 13px, transparent 13px 18px) top / 100% 7px no-repeat,
+    repeating-linear-gradient(90deg, transparent 0 9px, var(--pin) 9px 13px, transparent 13px 18px) bottom / 100% 7px no-repeat,
+    repeating-linear-gradient(0deg, transparent 0 9px, var(--pin) 9px 13px, transparent 13px 18px) left / 7px 100% no-repeat,
+    repeating-linear-gradient(0deg, transparent 0 9px, var(--pin) 9px 13px, transparent 13px 18px) right / 7px 100% no-repeat;
+}
+
+/* Grille des blocs : chaque mot est un bloc, une ligne est une rangée */
+.map ul {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-auto-rows: 8.25rem;
+  grid-template-areas:
+    "skills skills skills education education quiz"
+    "skills skills skills courses courses quiz"
+    "experience experience events courses courses contact"
+    "interests interests events iit iit palestine";
+  gap: 6px;
+  padding: 6px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+}
+
+/* Un bloc du plan */
+.map a {
+  --texture: #383d3e;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 0.9rem 1rem;
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  border-radius: 3px;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  line-height: 1.35;
+  text-decoration: none;
+  transition: border-color var(--transition), background-color var(--transition);
+}
+
+/* Nom de la page dans le bloc */
+.map strong {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  font-stretch: 108%;
+  line-height: 1.25;
+}
+
+/* Description de la page dans le bloc */
+.map span {
+  margin-top: 0.3rem;
+  color: var(--color-muted);
+  font-size: 0.9375rem;
+}
+
+/* Texture du bloc : fines lignes, comme sur la photo d'une puce */
+.map a::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 26%;
+  background: repeating-linear-gradient(90deg, var(--texture) 0 1px, transparent 1px 7px);
+}
+
+/* Au survol, seule la variable change : la texture prend la couleur cuivre */
+.map a:hover,
+.map a:focus-visible {
+  --texture: var(--color-accent);
+  border-color: var(--color-accent);
+  background-color: var(--color-surface-hover);
+}
+
+/* Le quiz est la page interactive du site : c'est le seul bloc plein */
+.map .map-quiz a {
+  --texture: #b06c43;
+  border-color: var(--color-accent);
+  background-color: var(--color-accent);
+  color: var(--color-bg);
+}
+
+/* Texte foncé sur le bloc orange */
+.map .map-quiz span {
+  color: #33200f;
+}
+
+/* Bloc quiz survolé */
+.map .map-quiz a:hover,
+.map .map-quiz a:focus-visible {
+  background-color: var(--color-accent-light);
+}
+
+/* Place de chaque bloc dans la grille */
+.map-skills { grid-area: skills; }
+.map-education { grid-area: education; }
+.map-courses { grid-area: courses; }
+.map-quiz { grid-area: quiz; }
+.map-experience { grid-area: experience; }
+.map-events { grid-area: events; }
+.map-interests { grid-area: interests; }
+.map-iit { grid-area: iit; }
+.map-contact { grid-area: contact; }
+.map-palestine { grid-area: palestine; }
+
+/* Les grands blocs reçoivent une grille, comme une zone de mémoire */
+.map-skills a::after,
+.map-courses a::after {
+  height: 48%;
+  background:
+    repeating-linear-gradient(90deg, var(--texture) 0 1px, transparent 1px 14px),
+    repeating-linear-gradient(0deg, var(--texture) 0 1px, transparent 1px 14px);
+}
+
+
+/* 6. Formation
+   ========================================================================== */
+
+/* Une étape : l'année à gauche, le texte à droite */
+.timeline > li {
+  display: grid;
+  grid-template-columns: 9.5rem minmax(0, 1fr);
+  gap: var(--space-l);
+}
+
+/* L'année */
+.timeline time {
+  padding-top: 0.1rem;
+  color: var(--color-muted);
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+
+/* Le texte de l'étape, avec la ligne verticale à gauche */
+.timeline article {
+  position: relative;
+  padding: 0 0 var(--space-l) var(--space-l);
+  border-left: 1px solid var(--color-line);
+}
+
+/* Pas d'espace après la dernière étape */
+.timeline > li:last-child article {
+  padding-bottom: 0;
+}
+
+/* Le point de chaque étape */
+.timeline article::before {
+  content: "";
+  position: absolute;
+  top: 0.45rem;
+  left: -6px;
+  width: 11px;
+  height: 11px;
+  border: 2px solid var(--color-muted);
+  border-radius: 50%;
+  background-color: var(--color-bg);
+}
+
+/* Point plein pour l'année en cours */
+.timeline .current article::before {
+  border-color: var(--color-accent);
+  background-color: var(--color-accent);
+}
+
+/* Couleur de l'année en cours */
+.timeline .current time {
+  color: var(--color-accent-light);
+}
+
+/* Nom du diplôme */
+.timeline h3 {
+  margin-bottom: 0.4rem;
+  font-size: 1.3125rem;
+}
+
+/* Nom de l'établissement */
+.timeline p {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+/* Images des diplômes sur deux colonnes */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-m);
+}
+
+/* Une image de diplôme */
+.gallery img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background-color: var(--color-surface);
+}
+
+/* Légende sous l'image */
+.gallery figcaption {
+  margin-top: 0.75rem;
+  color: var(--color-muted);
+}
+
+
+/* 7. Compétences
+   ========================================================================== */
+
+/* Liste des domaines */
+.skills {
+  border-top: 1px solid var(--color-line);
+}
+
+/* Un domaine : le titre à gauche, la liste à droite */
+.skill {
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 1fr);
+  gap: var(--space-s) var(--space-l);
+  padding-block: var(--space-m);
+  border-bottom: 1px solid var(--color-line);
+}
+
+/* Nom du domaine */
+.skill h2 {
+  font-size: 1.25rem;
+  line-height: 1.3;
+}
+
+/* Listes simples (outils et langues) */
+.skill ul:not(.tags) {
+  display: grid;
+  gap: 0.5rem;
+}
+
+/* Une compétence */
+.skill .tags li {
+  padding: 0.35rem 0.9rem;
+  background-color: var(--color-surface);
+  font-size: 1.0625rem;
+  font-weight: 500;
+}
+
+/* Schéma en couches : de l'interface (en haut) au matériel (en bas) */
+.layers {
+  display: grid;
+  gap: 5px;
+}
+
+/* Une couche */
+.layers li {
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.25rem var(--space-l);
+  padding: 0.85rem 1.25rem;
+  border-radius: 3px;
+  background-color: var(--layer-color, var(--color-surface));
+  transition: background-color var(--transition);
+}
+
+/* Nom de la couche */
+.layers span {
+  color: var(--color-muted);
+}
+
+/* Technologies de la couche */
+.layers strong {
+  font-size: 1.125rem;
+  font-weight: 600;
+  font-stretch: 108%;
+}
+
+/* Le gris se réchauffe vers le cuivre en descendant vers le matériel */
+.layers li:nth-child(1) { --layer-color: #1e2021; }
+.layers li:nth-child(2) { --layer-color: #232322; }
+.layers li:nth-child(3) { --layer-color: #2a2725; }
+.layers li:nth-child(4) { --layer-color: #322b27; }
+.layers li:nth-child(5) { --layer-color: #3c3029; }
+.layers li:nth-child(6) { --layer-color: #48362b; }
+
+/* Texte plus clair sur les couches plus colorées */
+.layers li:nth-child(n + 4) span {
+  color: #c9c1bb;
+}
+
+/* Dernière couche en pointillés : un intérêt, pas une compétence */
+.layers .interest-layer {
+  border: 1px dashed var(--color-accent);
+  background-color: transparent;
+}
+
+/* Texte de la dernière couche */
+.layers .interest-layer span {
+  color: var(--color-muted);
+}
+
+/* Textes au-dessus et en dessous du schéma */
+.layers-text {
+  margin-block: 0.75rem;
+  color: var(--color-muted);
+  font-size: 0.9375rem;
+}
+
+
+/* 8. Expérience, cours et projets
+   ========================================================================== */
+
+/* Texte à gauche, fiche à droite */
+.job {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 17rem);
+  gap: var(--space-l) clamp(2rem, 5vw, 4rem);
+}
+
+/* Nom de l'entreprise */
+.job h2 {
+  margin-bottom: 0.4rem;
+}
+
+/* Nom du poste */
+.job-title {
+  color: var(--color-accent-light);
+  font-size: 1.1875rem;
+  font-weight: 500;
+}
+
+/* Sous-titre */
+.job h3 {
+  margin: var(--space-l) 0 var(--space-s);
+}
+
+/* Encadré d'informations sur le côté */
+.box {
+  align-self: start;
+  padding: var(--space-m);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background-color: var(--color-surface);
+}
+
+/* Titre d'un encadré */
+.box h2,
+.box h3 {
+  margin: 0 0 var(--space-m);
+  font-size: 1.1875rem;
+}
+
+/* Liste à puces */
+.list {
+  padding-left: 1.2rem;
+  list-style: disc;
+}
+
+/* Couleur des puces */
+.list li::marker {
+  color: var(--color-accent);
+}
+
+/* Tableau des matières */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+/* Cases du tableau */
+th,
+td {
+  padding: 0.9rem 1rem 0.9rem 0;
+  border-bottom: 1px solid var(--color-line);
+  vertical-align: top;
+}
+
+/* Titre du tableau */
+caption {
+  margin-bottom: 0.5rem;
+  font-size: 1.1875rem;
+  font-weight: 600;
+  font-stretch: 108%;
+  text-align: left;
+}
+
+/* Espace entre les deux tableaux */
+table + table {
+  margin-top: var(--space-l);
+}
+
+/* Espace entre deux matières */
+td li + li {
+  margin-top: 0.35rem;
+}
+
+/* Première ligne du tableau */
+thead th {
+  color: var(--color-muted);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+/* Nom de la matière */
+tbody th {
+  width: 38%;
+  font-weight: 600;
+}
+
+/* Carte large : image à gauche, texte à droite */
+.card-wide {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  margin-bottom: var(--space-m);
+}
+
+/* Image de la carte large */
+.card-wide img {
+  height: 100%;
+  aspect-ratio: auto;
+  object-position: left top;
+  border-right: 1px solid var(--color-line);
+  border-bottom: 0;
+}
+
+/* Texte de la carte large */
+.card-wide .card-text {
+  gap: var(--space-s);
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+
+/* 9. Centres d'intérêt
+   ========================================================================== */
+
+/* Colonnes : le navigateur en place 1, 2 ou 3 selon la largeur */
+.columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: var(--space-l);
+}
+
+/* Titre d'une colonne */
+.columns h3 {
+  margin-bottom: 0.6rem;
+}
+
+/* Texte d'une colonne */
+.columns p {
+  color: var(--color-muted);
+}
+
+
+/* 10. Palestine
+   ========================================================================== */
+
+/* Le titre et le texte à gauche, la carte à droite sur toute la hauteur */
+.palestine {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    "title map"
+    "text map";
+  gap: var(--space-l) clamp(1.5rem, 4vw, 3.5rem);
+}
+
+/* Place de chaque élément dans la grille */
+.palestine h1 { grid-area: title; }
+.palestine-map { grid-area: map; }
+.palestine-text { grid-area: text; }
+
+/* Le dessin de la carte ne dépasse pas la hauteur de l'écran */
+.palestine-map svg {
+  display: block;
+  width: 100%;
+  max-height: 88vh;
+}
+
+/* Le territoire */
+.land {
+  fill: var(--color-surface-hover);
+  stroke: #6b7274;
+  stroke-width: 1.5;
+  cursor: pointer;
+  transition: fill var(--transition), stroke var(--transition);
+}
+
+/* Territoire survolé */
+.land:hover {
+  fill: #302a26;
+  stroke: var(--color-accent);
+}
+
+/* Lac de Tibériade et mer Morte */
+.lake {
+  fill: var(--color-bg);
+  stroke: #4a4f51;
+  pointer-events: none;
+}
+
+/* Limites de la Cisjordanie et de la bande de Gaza, en pointillés */
+.border {
+  fill: none;
+  stroke: #8a9193;
+  stroke-width: 1.25;
+  stroke-dasharray: 3 4;
+  pointer-events: none;
+}
+
+/* Trait entre la ville et son nom */
+.city path {
+  fill: none;
+  stroke: #6b7274;
+}
+
+/* Point de la ville */
+.city circle {
+  fill: var(--color-bg);
+  stroke: var(--color-accent);
+  stroke-width: 2;
+}
+
+/* Nom de la ville */
+.city text {
+  fill: var(--color-text);
+  font-size: 21px;
+  font-weight: 500;
+}
+
+/* Zone invisible autour du nom et du point, pour cliquer plus facilement */
+.city .zone {
+  fill: transparent;
+  stroke: none;
+}
+
+/* Ville survolée ou choisie. La classe chosen est ajoutée par palestine.js */
+.city:hover path,
+.city.chosen path {
+  stroke: var(--color-accent);
+}
+
+/* Le point se remplit */
+.city:hover circle:not(.zone),
+.city.chosen circle:not(.zone) {
+  fill: var(--color-accent);
+}
+
+/* Le nom prend la couleur cuivre */
+.city:hover text,
+.city.chosen text {
+  fill: var(--color-accent-light);
+}
+
+/* Explication des lignes, sous la carte */
+.palestine-map figcaption {
+  margin-top: var(--space-s);
+  color: var(--color-muted);
+  font-size: 0.9375rem;
+}
+
+/* Chaque texte apparaît doucement */
+.palestine-text > * {
+  animation: appear 250ms ease-out;
+}
+
+/* Titres dans le texte */
+.palestine-text h2 {
+  margin: var(--space-l) 0 var(--space-s);
+}
+
+/* Sous-titres d'une ville */
+.palestine-text h3 {
+  margin: var(--space-m) 0 0.4rem;
+}
+
+/* Une date de l'histoire : l'année à gauche, le texte à droite */
+.dates li {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr);
+  padding-block: 0.75rem;
+  border-top: 1px solid var(--color-line);
+}
+
+/* L'année */
+.dates time {
+  color: var(--color-accent-light);
+  font-weight: 600;
+}
+
+/* Nom de la ville choisie, en grand */
+.palestine-text #city-name {
+  margin-top: 0;
+  font-size: clamp(2rem, 3.4vw, 2.75rem);
+}
+
+/* Nom de la ville en arabe */
+.arabic {
+  margin-block: 0.4rem;
+  color: var(--color-accent-light);
+  font-size: 1.75rem;
+  line-height: 1.4;
+  text-align: left;
+}
+
+/* Situation de la ville */
+.place {
+  color: var(--color-muted);
+}
+
+/* Espace au-dessus du bouton */
+.palestine-text .button {
+  margin-top: var(--space-m);
+}
+
+
+/* 11. Quiz
+   ========================================================================== */
+
+/* La progression reste visible en haut pendant la lecture */
+.progress {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: grid;
+  gap: 0.5rem;
+  margin-bottom: var(--space-l);
+  padding-block: var(--space-s);
+  border-bottom: 1px solid var(--color-line);
+  background-color: var(--color-bg);
+}
+
+/* Barre de progression */
+.progress progress {
+  width: 100%;
+  height: 6px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 3px;
+  background-color: var(--color-line);
+  accent-color: var(--color-accent);
+  appearance: none;
+}
+
+/* Fond de la barre (Chrome, Edge, Safari) */
+.progress progress::-webkit-progress-bar {
+  background-color: var(--color-line);
+}
+
+/* Partie remplie (Chrome, Edge, Safari) */
+.progress progress::-webkit-progress-value {
+  background-color: var(--color-accent);
+  transition: width var(--transition);
+}
+
+/* Partie remplie (Firefox) */
+.progress progress::-moz-progress-bar {
+  background-color: var(--color-accent);
+}
+
+/* Un thème regroupe trois questions */
+.theme {
+  margin-bottom: var(--space-xl);
+}
+
+/* Nom du thème */
+.theme > h2 {
+  margin-bottom: var(--space-m);
+}
+
+/* Cadre d'une question */
+.question {
+  min-width: 0;
+  margin: 0 0 var(--space-m);
+  padding: var(--space-m);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background-color: var(--color-surface);
+}
+
+/* float : place la légende à l'intérieur du cadre du fieldset */
+.question legend {
+  float: left;
+  width: 100%;
+  margin-bottom: var(--space-s);
+  padding: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+/* Bloc de code dans une question */
+.question .code {
+  display: block;
+  margin-top: 0.75rem;
+  padding: 0.75rem 1rem;
+  overflow-x: auto;
+  border-radius: 3px;
+  background-color: var(--color-bg);
+  font-weight: 400;
+}
+
+/* Une réponse possible */
+.answer {
+  display: flex;
+  clear: both;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.8rem;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background-color var(--transition);
+}
+
+/* Réponse survolée */
+.answer:hover {
+  background-color: var(--color-surface-hover);
+}
+
+/* Le bouton radio */
+.answer input {
+  flex: none;
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: 0;
+  accent-color: var(--color-accent);
+  transform: translateY(0.15rem);
+}
+
+/* Le texte de la réponse */
+.answer span:first-of-type {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Réponse choisie, avant la validation */
+.question:not(:disabled) .answer:has(input:checked) {
+  border-color: var(--color-accent);
+}
+
+/* États ajoutés par quiz.js */
+.question.missing {
+  border-color: var(--color-error);
+}
+
+/* Après la validation, on ne peut plus cliquer */
+.question:disabled .answer {
+  cursor: default;
+}
+
+/* Après la validation, plus d'effet au survol */
+.question:disabled .answer:hover {
+  background-color: transparent;
+}
+
+/* Bonne réponse en vert */
+.answer.correct {
+  border-color: var(--color-success);
+}
+
+/* Mauvaise réponse en rouge */
+.answer.wrong {
+  border-color: var(--color-error);
+}
+
+/* Mention « Bonne réponse » ou « Votre réponse » */
+.answer-label {
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+/* Mention verte */
+.correct .answer-label {
+  color: var(--color-success);
+}
+
+/* Mention rouge */
+.wrong .answer-label {
+  color: var(--color-error);
+}
+
+/* Messages d'erreur et de réussite (quiz et contact) */
+.message {
+  padding: var(--space-s) 1.25rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+}
+
+/* Message d'erreur */
+.error {
+  margin-bottom: var(--space-m);
+  border-color: var(--color-error);
+}
+
+/* Titre du message d'erreur */
+.error strong {
+  color: var(--color-error);
+}
+
+/* Message de réussite */
+.success {
+  border-color: var(--color-success);
+}
+
+/* Titre du message de réussite */
+.success strong {
+  color: var(--color-success);
+}
+
+/* Résultat du quiz */
+.result {
+  margin-top: var(--space-xl);
+  padding-top: var(--space-l);
+  border-top: 1px solid var(--color-line);
+}
+
+/* Pas de contour autour de tout le résultat */
+.result:focus {
+  outline: none;
+}
+
+/* Le score en très grand */
+.score {
+  margin-block: var(--space-m) var(--space-s);
+  color: var(--color-accent-light);
+  font-size: clamp(3.5rem, 10vw, 6rem);
+  font-weight: 600;
+  font-stretch: 125%;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+/* Titre de la liste des réponses */
+.result h3 {
+  margin: var(--space-l) 0 var(--space-s);
+}
+
+/* Une ligne de la correction */
+.correction li {
+  padding-block: var(--space-s);
+  border-top: 1px solid var(--color-line);
+}
+
+/* Textes de la correction */
+.correction p {
+  margin: 0.2rem 0 0;
+}
+
+/* Numéro de la question et bonne réponse */
+.correction .good-answer {
+  font-weight: 600;
+}
+
+/* Phrase verte si la réponse est bonne */
+.correction .correct {
+  color: var(--color-success);
+}
+
+/* Phrase rouge si la réponse est fausse */
+.correction .wrong {
+  color: var(--color-error);
+}
+
+/* Explication de la réponse */
+.correction .explanation {
+  color: var(--color-muted);
+}
+
+/* Espace au-dessus du bouton Recommencer */
+.result .buttons {
+  margin-top: var(--space-l);
+}
+
+
+/* 12. Contact
+   ========================================================================== */
+
+/* Formulaire à gauche, coordonnées à droite */
+.contact {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 18rem);
+  gap: var(--space-l) clamp(2rem, 5vw, 4rem);
+}
+
+/* Espace entre les champs */
+.form {
+  display: grid;
+  gap: var(--space-m);
+}
+
+/* Un champ : son nom, la zone de saisie et l'erreur */
+.field {
+  display: grid;
+  gap: 0.45rem;
+}
+
+/* Nom du champ */
+.field label {
+  font-weight: 600;
+}
+
+/* Zones de saisie */
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid #565c5e;
+  border-radius: var(--radius);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  transition: border-color var(--transition);
+}
+
+/* Zone du message, plus haute */
+.field textarea {
+  min-height: 11rem;
+  resize: vertical;
+}
+
+/* Champ en cours de saisie */
+.field input:focus,
+.field textarea:focus {
+  border-color: var(--color-accent);
+}
+
+/* Champ incorrect */
+.field [aria-invalid="true"] {
+  border-color: var(--color-error);
+}
+
+/* Texte de l'erreur sous le champ */
+.field-error {
+  margin: 0;
+  color: var(--color-error);
+  font-size: 0.9375rem;
+}
+
+/* Sans erreur, le texte est caché */
+.field-error:empty {
+  display: none;
+}
+
+/* Le bouton garde sa largeur normale */
+.form .button {
+  justify-self: start;
+}
+
+/* Espace au-dessus des boutons du message */
+.message .buttons {
+  margin-top: var(--space-s);
+}
+
+/* Une adresse longue peut passer à la ligne */
+.contact-infos a {
+  overflow-wrap: anywhere;
+}
+
+/* Petit bouton « Copier l'adresse » */
+.contact-infos .button {
+  min-height: 2.5rem;
+  margin-top: 0.6rem;
+  padding: 0.35rem 0.9rem;
+  font-size: 0.9375rem;
+}
+
+
+/* 13. Témoignage
+   ========================================================================== */
+
+/* Texte à gauche, fiche à droite */
+.testimonial {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 17rem);
+  gap: var(--space-l) clamp(2rem, 5vw, 4rem);
+}
+
+/* Premier paragraphe, plus grand */
+.testimonial article > p:first-child {
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  line-height: 1.5;
+}
+
+/* Titre d'une partie du texte */
+.testimonial h2 {
+  margin: var(--space-l) 0 var(--space-s);
+}
+
+/* Sous-titre */
+.testimonial h3 {
+  margin: var(--space-m) 0 0.4rem;
+}
+
+/* Citation */
+.testimonial blockquote {
+  margin: 0;
+  color: var(--color-accent-light);
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  font-weight: 600;
+  font-stretch: 112%;
+  line-height: 1.3;
+}
+
+
+/* 14. Adaptation aux écrans
+   ========================================================================== */
+
+/* Écrans moyens : le plan du site passe de 6 à 4 colonnes */
+@media (max-width: 75rem) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 14rem);
+  }
+
+  .hero h1 {
+    font-size: clamp(3.25rem, 7vw, 4.25rem);
+  }
+
+  .map ul {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-areas:
+      "skills skills education education"
+      "skills skills quiz events"
+      "courses courses quiz events"
+      "courses courses experience experience"
+      "interests interests contact contact"
+      "iit iit palestine palestine";
+  }
+
+  .map a {
+    padding-inline: 0.75rem;
+  }
+
+  .palestine {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  }
+}
+
+/* Tablette et mobile : la barre latérale devient une barre en haut */
+@media (max-width: 60rem) {
+  .header {
+    position: sticky;
+    inset: 0 0 auto;
+    flex-flow: row wrap;
+    align-items: center;
+    justify-content: space-between;
+    width: auto;
+    max-height: 100vh;
+    padding: 0.75rem clamp(1.25rem, 5vw, 4.5rem);
+    border-right: 0;
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .logo small {
+    display: none;
+  }
+
+  .header .menu-button {
+    display: inline-flex;
+    min-height: 2.75rem;
+    padding-block: 0.35rem;
+  }
+
+  .menu {
+    display: none;
+    flex-basis: 100%;
+    gap: var(--space-s);
+    margin-top: var(--space-s);
+    padding-bottom: var(--space-s);
+  }
+
+  /* Classe ajoutée par main.js quand on appuie sur « Menu » */
+  .menu.open {
+    display: flex;
+  }
+
+  .menu .menu-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-l);
+  }
+
+  .menu a {
+    padding-block: 0.6rem;
+  }
+
+  .page {
+    margin-left: 0;
+  }
+
+  /* Palestine : le titre, puis la carte, puis le texte */
+  .palestine {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    grid-template-areas:
+      "title"
+      "map"
+      "text";
+  }
+
+  .palestine-map svg {
+    max-width: 36rem;
+    max-height: none;
+  }
+
+  .progress {
+    top: 4.25rem;
+  }
+
+  html {
+    scroll-padding-top: 10rem;
+  }
+}
+
+/* Petits écrans : une seule colonne */
+@media (max-width: 47rem) {
+  :root {
+    --space-xl: 3.75rem;
+  }
+
+  .hero,
+  .cards,
+  .gallery,
+  .skill,
+  .job,
+  .card-wide,
+  .split,
+  .contact,
+  .testimonial {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .photo {
+    max-width: 16rem;
+  }
+
+  /* La carte déborde un peu dans les marges pour garder des noms lisibles */
+  .palestine-map svg {
+    width: calc(100% + 2rem);
+    margin-inline: -1rem;
+  }
+
+  .map ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: minmax(7.5rem, auto);
+    grid-template-areas:
+      "skills skills"
+      "education experience"
+      "courses courses"
+      "events quiz"
+      "interests contact"
+      "iit palestine";
+  }
+
+  .map a {
+    padding-bottom: 2.4rem;
+  }
+
+  .map strong {
+    font-size: 1rem;
+  }
+
+  .map a::after,
+  .map-skills a::after,
+  .map-courses a::after {
+    height: 1.6rem;
+  }
+
+  /* L'année passe au-dessus du titre, la ligne se place à gauche de l'ensemble */
+  .timeline > li {
+    position: relative;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding-left: var(--space-m);
+    border-left: 1px solid var(--color-line);
+  }
+
+  .timeline article {
+    position: static;
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .timeline article::before {
+    top: 0.6rem;
+  }
+
+  .layers li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .card-wide img {
+    height: auto;
+    aspect-ratio: 16 / 10;
+    border-right: 0;
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .split figure {
+    max-width: 24rem;
+  }
+}
+
+
+/* 15. Préférence « moins d'animations »
+   ========================================================================== */
+
+/* Le visiteur peut demander moins d'animations dans son système : on les coupe */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  @view-transition {
+    navigation: none;
+  }
+}

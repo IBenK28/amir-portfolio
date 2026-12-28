@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<!-- html : contient toute la page. lang="fr" : la page est en français -->
+<html lang="fr">
+<!-- head : informations pour le navigateur, non affichées dans la page -->
+<head>
+  <!-- meta : réglages de la page : accents, taille de l'écran, description -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- title : nom affiché dans l'onglet du navigateur -->
+  <title>Contact | Amir Gammar</title>
+  <meta name="description" content="Contacter Amir Gammar par formulaire, par e-mail ou sur LinkedIn.">
+  <!-- link : relie la page à l'icône et au fichier CSS -->
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- script : charge le JavaScript. defer : le code attend que la page soit lue -->
+  <script src="js/main.js" defer></script>
+  <script src="js/contact.js" defer></script>
+</head>
+<!-- body : tout le contenu visible -->
+<body>
+  <!-- a : lien vers une page, un fichier ou un autre site -->
+  <a class="skip" href="#contenu">Aller au contenu</a>
+
+  <!-- header : en-tête -->
+  <header class="header">
+    <a class="logo" href="index.html">
+      Amir Gammar
+      <!-- small : petit texte secondaire -->
+      <small>Génie informatique, IIT</small>
+    </a>
+    <!-- button : bouton cliquable -->
+    <button class="button menu-button" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+
+    <!-- nav : menu de navigation -->
+    <nav class="menu" id="menu" aria-label="Navigation principale">
+      <!-- aria-current="page" indique la page ouverte -->
+      <!-- ul : liste sans numéros -->
+      <ul class="menu-list">
+        <!-- li : un élément de la liste -->
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="education.html">Formation</a></li>
+        <li><a href="skills.html">Compétences</a></li>
+        <li><a href="experience.html">Expérience</a></li>
+        <li><a href="events.html">Événements</a></li>
+        <li><a href="courses.html">Cours et projets</a></li>
+        <li><a href="interests.html">Centres d’intérêt</a></li>
+        <li><a href="quiz.html">Quiz</a></li>
+        <li><a href="iit-testimonial.html">Témoignage IIT</a></li>
+        <li><a href="contact.html" aria-current="page">Contact</a></li>
+        <li><a href="palestine.html">Palestine</a></li>
+      </ul>
+      <ul class="social">
+        <li>
+          <a href="https://www.linkedin.com/in/amir-gammar-4281093a5/" target="_blank" rel="noopener">
+            <!-- img : image. alt décrit l'image si elle ne s'affiche pas -->
+            <img src="assets/images/icones/linkedin.svg" alt="" width="18" height="18">
+            <!-- span : petit morceau de texte -->
+            <span>LinkedIn</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://github.com/IBenK28" target="_blank" rel="noopener">
+            <img src="assets/images/icones/github.svg" alt="" width="18" height="18">
+            <span>GitHub</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- div : bloc qui regroupe des éléments -->
+  <div class="page">
+    <!-- main : contenu principal, unique dans chaque page -->
+    <main id="contenu">
+      <header class="intro">
+        <!-- h1 : titre principal de la page -->
+        <h1>Contact</h1>
+        <!-- p : paragraphe -->
+        <p>Une question, un projet ou une proposition de stage ? Écrivez-moi.</p>
+      </header>
+
+      <div class="contact">
+        <!-- section : une partie de la page -->
+        <section aria-label="Formulaire de contact">
+          <!-- Si JavaScript est désactivé, action="mailto:" ouvre quand même la messagerie -->
+          <!-- form : formulaire -->
+          <form class="form" id="form" action="mailto:amirgammar2@gmail.com" method="post" enctype="text/plain">
+            <div class="field">
+              <!-- label : texte lié à un champ : cliquer dessus active le champ -->
+              <label for="name">Nom</label>
+              <!-- input : champ à remplir ou à cocher -->
+              <input type="text" id="name" name="name" autocomplete="name" minlength="2" maxlength="80" required aria-describedby="name-error">
+              <p class="field-error" id="name-error"></p>
+            </div>
+
+            <div class="field">
+              <label for="email">E-mail</label>
+              <input type="email" id="email" name="email" autocomplete="email" maxlength="120" required aria-describedby="email-error">
+              <p class="field-error" id="email-error"></p>
+            </div>
+
+            <div class="field">
+              <label for="subject">Sujet</label>
+              <input type="text" id="subject" name="subject" minlength="3" maxlength="120" required aria-describedby="subject-error">
+              <p class="field-error" id="subject-error"></p>
+            </div>
+
+            <div class="field">
+              <label for="message">Message</label>
+              <!-- textarea : zone de texte sur plusieurs lignes -->
+              <textarea id="message" name="message" rows="7" minlength="10" maxlength="1500" required aria-describedby="message-error"></textarea>
+              <p class="field-error" id="message-error"></p>
+            </div>
+
+            <div class="message error" id="error" role="alert" hidden>
+              <!-- strong : texte important -->
+              <strong>Le message n’est pas prêt.</strong> Corrigez les champs signalés en rouge.
+            </div>
+
+            <button class="button button-main" type="submit">Préparer l’e-mail</button>
+
+            <!-- Affiché par contact.js quand tous les champs sont corrects -->
+            <div class="message success" id="success" role="status" tabindex="-1" hidden>
+              <p>
+                <strong>Votre message est prêt.</strong>
+                Votre messagerie s’ouvre avec le texte déjà rédigé : il reste à cliquer sur « Envoyer ».
+              </p>
+              <p>Rien ne s’ouvre ? Utilisez Gmail ou copiez le message.</p>
+              <div class="buttons">
+                <a class="button" id="gmail" href="https://mail.google.com/" target="_blank" rel="noopener">Ouvrir dans Gmail</a>
+                <button class="button" id="copy" type="button">Copier le message</button>
+              </div>
+            </div>
+          </form>
+        </section>
+
+        <!-- aside : informations à côté du contenu principal -->
+        <aside class="box contact-infos" aria-label="Coordonnées">
+          <!-- dl : liste de descriptions -->
+          <dl class="infos">
+            <div>
+              <!-- dt : l'intitulé, par exemple « Lieu » -->
+              <dt>E-mail</dt>
+              <!-- dd : la valeur, par exemple « Sfax » -->
+              <dd>
+                <!-- br : retour à la ligne -->
+                <a href="mailto:amirgammar2@gmail.com">amirgammar2@gmail.com</a><br>
+                <button class="button" type="button" data-copy="amirgammar2@gmail.com">Copier l’adresse</button>
+              </dd>
+            </div>
+            <div>
+              <dt>LinkedIn</dt>
+              <dd><a href="https://www.linkedin.com/in/amir-gammar-4281093a5/" target="_blank" rel="noopener">amir-gammar-4281093a5</a></dd>
+            </div>
+            <div>
+              <dt>Ville</dt>
+              <dd>Sfax, Tunisie</dd>
+            </div>
+            <div>
+              <dt>CV</dt>
+              <dd><a href="assets/cv/Amir_Gammar_CV.pdf" download>Télécharger en PDF</a></dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+
+      <a class="next" href="palestine.html">
+        <span>Page suivante</span>
+        <strong>Palestine</strong>
+      </a>
+    </main>
+
+    <!-- footer : pied de page -->
+    <footer class="footer">
+      <p>© 2026 Amir Gammar, Sfax</p>
+      <p>Mini-projet de Programmation web I, IIT, 2026–2027</p>
+    </footer>
+  </div>
+</body>
+</html>

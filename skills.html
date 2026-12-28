@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<!-- html : contient toute la page. lang="fr" : la page est en français -->
+<html lang="fr">
+<!-- head : informations pour le navigateur, non affichées dans la page -->
+<head>
+  <!-- meta : réglages de la page : accents, taille de l'écran, description -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- title : nom affiché dans l'onglet du navigateur -->
+  <title>Compétences | Amir Gammar</title>
+  <meta name="description" content="Langages, technologies web, bases de données et outils utilisés par Amir Gammar.">
+  <!-- link : relie la page à l'icône et au fichier CSS -->
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- script : charge le JavaScript. defer : le code attend que la page soit lue -->
+  <script src="js/main.js" defer></script>
+</head>
+<!-- body : tout le contenu visible -->
+<body>
+  <!-- a : lien vers une page, un fichier ou un autre site -->
+  <a class="skip" href="#contenu">Aller au contenu</a>
+
+  <!-- header : en-tête -->
+  <header class="header">
+    <a class="logo" href="index.html">
+      Amir Gammar
+      <!-- small : petit texte secondaire -->
+      <small>Génie informatique, IIT</small>
+    </a>
+    <!-- button : bouton cliquable -->
+    <button class="button menu-button" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+
+    <!-- nav : menu de navigation -->
+    <nav class="menu" id="menu" aria-label="Navigation principale">
+      <!-- aria-current="page" indique la page ouverte -->
+      <!-- ul : liste sans numéros -->
+      <ul class="menu-list">
+        <!-- li : un élément de la liste -->
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="education.html">Formation</a></li>
+        <li><a href="skills.html" aria-current="page">Compétences</a></li>
+        <li><a href="experience.html">Expérience</a></li>
+        <li><a href="events.html">Événements</a></li>
+        <li><a href="courses.html">Cours et projets</a></li>
+        <li><a href="interests.html">Centres d’intérêt</a></li>
+        <li><a href="quiz.html">Quiz</a></li>
+        <li><a href="iit-testimonial.html">Témoignage IIT</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="palestine.html">Palestine</a></li>
+      </ul>
+      <ul class="social">
+        <li>
+          <a href="https://www.linkedin.com/in/amir-gammar-4281093a5/" target="_blank" rel="noopener">
+            <!-- img : image. alt décrit l'image si elle ne s'affiche pas -->
+            <img src="assets/images/icones/linkedin.svg" alt="" width="18" height="18">
+            <!-- span : petit morceau de texte -->
+            <span>LinkedIn</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://github.com/IBenK28" target="_blank" rel="noopener">
+            <img src="assets/images/icones/github.svg" alt="" width="18" height="18">
+            <span>GitHub</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- div : bloc qui regroupe des éléments -->
+  <div class="page">
+    <!-- main : contenu principal, unique dans chaque page -->
+    <main id="contenu">
+      <header class="intro">
+        <!-- h1 : titre principal de la page -->
+        <h1>Compétences</h1>
+        <!-- p : paragraphe -->
+        <p>Les langages et technologies que j’ai étudiés ou utilisés, classés par domaine.</p>
+      </header>
+
+      <!-- section : une partie de la page -->
+      <section class="section skills" aria-label="Compétences par domaine">
+        <!-- article : contenu complet qui se comprend seul -->
+        <article class="skill">
+          <!-- h2 : titre d'une partie -->
+          <h2>Langages de programmation</h2>
+          <ul class="tags">
+            <li>Python</li>
+            <li>C</li>
+            <li>C++</li>
+            <li>C#</li>
+            <li>PHP</li>
+          </ul>
+        </article>
+
+        <article class="skill">
+          <h2>Technologies web et mobiles</h2>
+          <ul class="tags">
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>JavaScript</li>
+            <li>ReactJS</li>
+            <li>React Native</li>
+          </ul>
+        </article>
+
+        <article class="skill">
+          <h2>Bases de données</h2>
+          <ul class="tags">
+            <li>SQL</li>
+            <li>MySQL</li>
+          </ul>
+        </article>
+
+        <article class="skill">
+          <h2>Outils et environnements</h2>
+          <ul class="tags">
+            <li>VS Code</li>
+            <li>Visual Studio</li>
+            <li>IDE JetBrains</li>
+            <li>Unity 6</li>
+            <li>GitHub</li>
+            <li>Unity Version Control</li>
+          </ul>
+        </article>
+
+        <article class="skill">
+          <h2>Méthode de travail</h2>
+          <ul class="tags">
+            <li>Scrum</li>
+          </ul>
+        </article>
+
+        <article class="skill">
+          <h2>Autres intérêts techniques</h2>
+          <ul class="tags">
+            <li>Internet des objets (IoT)</li>
+            <li>Architecture des ordinateurs</li>
+          </ul>
+        </article>
+
+        <article class="skill">
+          <h2>Langues</h2>
+          <ul>
+            <li>Arabe : langue maternelle</li>
+            <li>Français : intermédiaire</li>
+            <li>Anglais : maîtrise professionnelle</li>
+          </ul>
+        </article>
+      </section>
+
+      <section class="section">
+        <h2>De l’interface au matériel</h2>
+        <p>
+          Les mêmes technologies, rangées selon l’endroit où elles interviennent le plus souvent
+          dans un système informatique. Ce schéma n’indique pas un niveau de maîtrise.
+        </p>
+
+        <p class="layers-text">↑ Proche de l’utilisateur</p>
+        <!-- ol : liste ordonnée : l'ordre compte -->
+        <ol class="layers">
+          <li>
+            <span>Interface web</span>
+            <!-- strong : texte important -->
+            <strong>HTML, CSS, JavaScript, ReactJS</strong>
+          </li>
+          <li>
+            <span>Application mobile</span>
+            <strong>React Native</strong>
+          </li>
+          <li>
+            <span>Serveur web</span>
+            <strong>PHP</strong>
+          </li>
+          <li>
+            <span>Données</span>
+            <strong>SQL, MySQL</strong>
+          </li>
+          <li>
+            <span>Applications et scripts</span>
+            <strong>Python, C#</strong>
+          </li>
+          <li>
+            <span>Programmation système</span>
+            <strong>C, C++</strong>
+          </li>
+          <li class="interest-layer">
+            <span>Matériel</span>
+            <strong>IoT et architecture des ordinateurs, que je veux approfondir</strong>
+          </li>
+        </ol>
+        <p class="layers-text">↓ Proche de la machine</p>
+      </section>
+
+      <a class="next" href="experience.html">
+        <span>Page suivante</span>
+        <strong>Expérience</strong>
+      </a>
+    </main>
+
+    <!-- footer : pied de page -->
+    <footer class="footer">
+      <p>© 2026 Amir Gammar, Sfax</p>
+      <p>Mini-projet de Programmation web I, IIT, 2026–2027</p>
+    </footer>
+  </div>
+</body>
+</html>

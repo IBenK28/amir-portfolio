@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<!-- html : contient toute la page. lang="fr" : la page est en français -->
+<html lang="fr">
+<!-- head : informations pour le navigateur, non affichées dans la page -->
+<head>
+  <!-- meta : réglages de la page : accents, taille de l'écran, description -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- title : nom affiché dans l'onglet du navigateur -->
+  <title>Formation | Amir Gammar</title>
+  <meta name="description" content="Parcours académique d'Amir Gammar : baccalauréat, licence et cycle ingénieur en génie informatique.">
+  <!-- link : relie la page à l'icône et au fichier CSS -->
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- script : charge le JavaScript. defer : le code attend que la page soit lue -->
+  <script src="js/main.js" defer></script>
+</head>
+<!-- body : tout le contenu visible -->
+<body>
+  <!-- a : lien vers une page, un fichier ou un autre site -->
+  <a class="skip" href="#contenu">Aller au contenu</a>
+
+  <!-- header : en-tête -->
+  <header class="header">
+    <a class="logo" href="index.html">
+      Amir Gammar
+      <!-- small : petit texte secondaire -->
+      <small>Génie informatique, IIT</small>
+    </a>
+    <!-- button : bouton cliquable -->
+    <button class="button menu-button" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+
+    <!-- nav : menu de navigation -->
+    <nav class="menu" id="menu" aria-label="Navigation principale">
+      <!-- aria-current="page" indique la page ouverte -->
+      <!-- ul : liste sans numéros -->
+      <ul class="menu-list">
+        <!-- li : un élément de la liste -->
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="education.html" aria-current="page">Formation</a></li>
+        <li><a href="skills.html">Compétences</a></li>
+        <li><a href="experience.html">Expérience</a></li>
+        <li><a href="events.html">Événements</a></li>
+        <li><a href="courses.html">Cours et projets</a></li>
+        <li><a href="interests.html">Centres d’intérêt</a></li>
+        <li><a href="quiz.html">Quiz</a></li>
+        <li><a href="iit-testimonial.html">Témoignage IIT</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="palestine.html">Palestine</a></li>
+      </ul>
+      <ul class="social">
+        <li>
+          <a href="https://www.linkedin.com/in/amir-gammar-4281093a5/" target="_blank" rel="noopener">
+            <!-- img : image. alt décrit l'image si elle ne s'affiche pas -->
+            <img src="assets/images/icones/linkedin.svg" alt="" width="18" height="18">
+            <!-- span : petit morceau de texte -->
+            <span>LinkedIn</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://github.com/IBenK28" target="_blank" rel="noopener">
+            <img src="assets/images/icones/github.svg" alt="" width="18" height="18">
+            <span>GitHub</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- div : bloc qui regroupe des éléments -->
+  <div class="page">
+    <!-- main : contenu principal, unique dans chaque page -->
+    <main id="contenu">
+      <header class="intro">
+        <!-- h1 : titre principal de la page -->
+        <h1>Formation</h1>
+        <!-- p : paragraphe -->
+        <p>Mon parcours en informatique, du lycée au cycle ingénieur, entre Sfax et La Manouba.</p>
+      </header>
+
+      <!-- section : une partie de la page -->
+      <section class="section" aria-label="Parcours académique">
+        <!-- ol : liste ordonnée : l'ordre compte -->
+        <ol class="timeline">
+          <li>
+            <!-- time : date que le navigateur peut comprendre -->
+            <time datetime="2022">2022–2023</time>
+            <!-- article : contenu complet qui se comprend seul -->
+            <article>
+              <!-- h3 : sous-titre -->
+              <h3>Baccalauréat en sciences informatiques</h3>
+              <p>Lycée Majida Boulila, Sfax</p>
+            </article>
+          </li>
+          <li>
+            <time datetime="2023">2023–2024</time>
+            <article>
+              <h3>Licence en sciences de l’informatique, 1re année</h3>
+              <p>Institut Supérieur d’Informatique et de Multimédia de Sfax (ISIMS)</p>
+            </article>
+          </li>
+          <li>
+            <time datetime="2024">2024–2026</time>
+            <article>
+              <h3>Licence co-construite : Conception et Réalisation de Jeux Vidéo, 2e et 3e années</h3>
+              <p>Institut Supérieur des Arts Multimédia de La Manouba (ISAMM)</p>
+            </article>
+          </li>
+          <li class="current">
+            <time datetime="2026">2026–2027</time>
+            <article>
+              <h3>Cycle ingénieur en génie informatique, 1re année</h3>
+              <p>Institut International de Technologie (IIT), Sfax. Année en cours.</p>
+            </article>
+          </li>
+        </ol>
+      </section>
+
+      <section class="section">
+        <!-- h2 : titre d'une partie -->
+        <h2>Diplômes</h2>
+        <!-- Images provisoires : placer les vraies images dans assets/certificates/,
+             puis changer le nom du fichier dans chaque balise img -->
+        <div class="gallery">
+          <!-- figure : image avec une légende possible -->
+          <figure>
+            <img src="assets/certificates/diplome-baccalaureat.svg" alt="Diplôme du baccalauréat en sciences informatiques" width="640" height="480">
+            <!-- figcaption : légende de l'image -->
+            <figcaption>Baccalauréat en sciences informatiques, Lycée Majida Boulila</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/certificates/diplome-licence.svg" alt="Diplôme de la licence Conception et Réalisation de Jeux Vidéo" width="640" height="480">
+            <figcaption>Licence Conception et Réalisation de Jeux Vidéo, ISAMM</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <a class="next" href="skills.html">
+        <span>Page suivante</span>
+        <!-- strong : texte important -->
+        <strong>Compétences</strong>
+      </a>
+    </main>
+
+    <!-- footer : pied de page -->
+    <footer class="footer">
+      <p>© 2026 Amir Gammar, Sfax</p>
+      <p>Mini-projet de Programmation web I, IIT, 2026–2027</p>
+    </footer>
+  </div>
+</body>
+</html>

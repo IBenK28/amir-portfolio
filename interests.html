@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<!-- html : contient toute la page. lang="fr" : la page est en français -->
+<html lang="fr">
+<!-- head : informations pour le navigateur, non affichées dans la page -->
+<head>
+  <!-- meta : réglages de la page : accents, taille de l'écran, description -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- title : nom affiché dans l'onglet du navigateur -->
+  <title>Centres d’intérêt | Amir Gammar</title>
+  <meta name="description" content="Les passions et la personnalité d'Amir Gammar : programmation, IoT, architecture des ordinateurs et jeux vidéo et sim racing.">
+  <!-- link : relie la page à l'icône et au fichier CSS -->
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- script : charge le JavaScript. defer : le code attend que la page soit lue -->
+  <script src="js/main.js" defer></script>
+</head>
+<!-- body : tout le contenu visible -->
+<body>
+  <!-- a : lien vers une page, un fichier ou un autre site -->
+  <a class="skip" href="#contenu">Aller au contenu</a>
+
+  <!-- header : en-tête -->
+  <header class="header">
+    <a class="logo" href="index.html">
+      Amir Gammar
+      <!-- small : petit texte secondaire -->
+      <small>Génie informatique, IIT</small>
+    </a>
+    <!-- button : bouton cliquable -->
+    <button class="button menu-button" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+
+    <!-- nav : menu de navigation -->
+    <nav class="menu" id="menu" aria-label="Navigation principale">
+      <!-- aria-current="page" indique la page ouverte -->
+      <!-- ul : liste sans numéros -->
+      <ul class="menu-list">
+        <!-- li : un élément de la liste -->
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="education.html">Formation</a></li>
+        <li><a href="skills.html">Compétences</a></li>
+        <li><a href="experience.html">Expérience</a></li>
+        <li><a href="events.html">Événements</a></li>
+        <li><a href="courses.html">Cours et projets</a></li>
+        <li><a href="interests.html" aria-current="page">Centres d’intérêt</a></li>
+        <li><a href="quiz.html">Quiz</a></li>
+        <li><a href="iit-testimonial.html">Témoignage IIT</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="palestine.html">Palestine</a></li>
+      </ul>
+      <ul class="social">
+        <li>
+          <a href="https://www.linkedin.com/in/amir-gammar-4281093a5/" target="_blank" rel="noopener">
+            <!-- img : image. alt décrit l'image si elle ne s'affiche pas -->
+            <img src="assets/images/icones/linkedin.svg" alt="" width="18" height="18">
+            <!-- span : petit morceau de texte -->
+            <span>LinkedIn</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://github.com/IBenK28" target="_blank" rel="noopener">
+            <img src="assets/images/icones/github.svg" alt="" width="18" height="18">
+            <span>GitHub</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- div : bloc qui regroupe des éléments -->
+  <div class="page">
+    <!-- main : contenu principal, unique dans chaque page -->
+    <main id="contenu">
+      <header class="intro">
+        <!-- h1 : titre principal de la page -->
+        <h1>Centres d’intérêt</h1>
+        <!-- p : paragraphe -->
+        <p>Trois sujets reviennent dans tout ce que j’étudie : écrire du code, relier des objets et comprendre la machine.</p>
+      </header>
+
+      <!-- article : contenu complet qui se comprend seul -->
+      <article class="split">
+        <div>
+          <!-- h2 : titre d'une partie -->
+          <h2>Programmation</h2>
+          <p>
+            J’aime le moment où une idée devient un programme qui tourne.
+            Un bug n’est pas un échec : c’est une information sur ce que je n’avais pas encore compris.
+          </p>
+        </div>
+        <!-- figure : image avec une légende possible -->
+        <figure>
+          <!-- svg : dessin fait avec du code -->
+          <svg class="diagram" viewBox="0 0 384 130" role="img" aria-label="Cycle : écrire, tester, corriger, puis recommencer">
+            <!-- rect : un rectangle du dessin -->
+            <rect x="2" y="24" width="100" height="48" rx="4"/>
+            <rect x="142" y="24" width="100" height="48" rx="4"/>
+            <rect class="orange" x="282" y="24" width="100" height="48" rx="4"/>
+            <!-- path : une ligne ou une forme libre -->
+            <path d="M102 48h36M132 43l6 5-6 5M242 48h36M272 43l6 5-6 5"/>
+            <path d="M332 72v36H52V76M47 82l5-6 5 6"/>
+            <!-- text : un texte dans le dessin -->
+            <text x="52" y="53">Écrire</text>
+            <text x="192" y="53">Tester</text>
+            <text x="332" y="53">Corriger</text>
+          </svg>
+          <!-- figcaption : légende de l'image -->
+          <figcaption>La boucle de travail de tout programme.</figcaption>
+        </figure>
+      </article>
+
+      <article class="split">
+        <div>
+          <h2>Internet des objets</h2>
+          <p>
+            L’IoT réunit trois domaines : l’électronique, les réseaux et le code.
+            Un capteur mesure le monde réel, un programme décide quoi en faire.
+          </p>
+        </div>
+        <figure>
+          <svg class="diagram" viewBox="0 0 384 96" role="img" aria-label="Chaîne IoT : le capteur envoie ses mesures à une passerelle, qui les transmet au serveur">
+            <rect class="orange" x="2" y="24" width="100" height="48" rx="4"/>
+            <rect x="142" y="24" width="100" height="48" rx="4"/>
+            <rect x="282" y="24" width="100" height="48" rx="4"/>
+            <path d="M102 48h36M132 43l6 5-6 5M242 48h36M272 43l6 5-6 5"/>
+            <text x="52" y="53">Capteur</text>
+            <text x="192" y="53">Passerelle</text>
+            <text x="332" y="53">Serveur</text>
+          </svg>
+          <figcaption>Le trajet d’une mesure, de l’objet jusqu’au serveur.</figcaption>
+        </figure>
+      </article>
+
+      <article class="split">
+        <div>
+          <h2>Architecture des ordinateurs</h2>
+          <p>
+            Derrière chaque ligne de code, il y a un processeur qui lit, décode et exécute.
+            Comprendre cette mécanique change la façon d’écrire un programme.
+          </p>
+        </div>
+        <figure>
+          <svg class="diagram" viewBox="0 0 384 168" role="img" aria-label="Modèle de Von Neumann : le processeur, la mémoire et les entrées-sorties communiquent par un bus">
+            <rect class="orange" x="2" y="8" width="112" height="72" rx="4"/>
+            <rect x="136" y="8" width="112" height="72" rx="4"/>
+            <rect x="270" y="8" width="112" height="72" rx="4"/>
+            <path d="M58 80v44M192 80v44M326 80v44M2 124h380"/>
+            <text x="58" y="49">Processeur</text>
+            <text x="192" y="49">Mémoire</text>
+            <text x="326" y="39">Entrées et</text>
+            <text x="326" y="59">sorties</text>
+            <text x="192" y="152">Bus</text>
+          </svg>
+          <figcaption>Le modèle de Von Neumann, à la base de la plupart des ordinateurs.</figcaption>
+        </figure>
+      </article>
+
+      <article class="split">
+        <div>
+          <h2>Sim racing, mon sport préféré</h2>
+          <p>
+            Pour moi, la course sur simulateur est un art. Les yeux lisent la piste, les mains tiennent
+            la trajectoire et les pieds dosent le frein et l’accélérateur, tout cela au même instant.
+          </p>
+          <p>
+            Pour être rapide, il faut aussi comprendre la physique, comme l’adhérence des pneus
+            ou le transfert de masse au freinage, et bien connaître sa voiture.
+            J’y trouve de l’adrénaline et beaucoup de bonheur.
+          </p>
+        </div>
+        <figure>
+          <svg class="diagram" viewBox="0 0 384 216" role="img" aria-label="Trajectoire dans un virage : freinage, point de corde, puis accélération">
+            <path class="road-edge" d="M70 216V130Q70 60 140 60H384"/>
+            <path class="road" d="M70 216V130Q70 60 140 60H384"/>
+            <path d="M50 216V170C50 130 78 112 100 90C125 65 170 42 240 42H376M370 37l6 5-6 5"/>
+            <!-- circle : un cercle du dessin -->
+            <circle cx="50" cy="180" r="5"/>
+            <circle cx="100" cy="90" r="5"/>
+            <circle cx="300" cy="42" r="5"/>
+            <text x="142" y="186">Freinage</text>
+            <text x="180" y="118">Point de corde</text>
+            <text x="304" y="118">Accélération</text>
+          </svg>
+          <figcaption>La trajectoire dans un virage : freiner, toucher le point de corde, accélérer.</figcaption>
+        </figure>
+      </article>
+
+      <!-- section : une partie de la page -->
+      <section class="section">
+        <h2>Qualités et curiosité</h2>
+        <div class="columns">
+          <article>
+            <!-- h3 : sous-titre -->
+            <h3>Calme sous pression</h3>
+            <p>
+              Je garde mon calme quand la pression monte. C’est utile dans un environnement rapide,
+              comme celui que j’ai connu à l’<a href="experience.html">Office des Céréales</a>.
+            </p>
+          </article>
+          <article>
+            <h3>Technologie et ingénierie</h3>
+            <p>
+              Devant un appareil, je me demande comment il est construit
+              et pourquoi ses concepteurs ont fait ces choix.
+            </p>
+          </article>
+          <article>
+            <h3>Trois langues</h3>
+            <p>Je communique en arabe, en français et en anglais, ce qui aide à lire la documentation et à travailler en équipe.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Autres loisirs</h2>
+        <div class="columns">
+          <article>
+            <h3>Jeux vidéo</h3>
+            <p>
+              J’y joue et j’en crée. Pendant ma licence, j’ai réalisé
+              un <a href="courses.html">jeu d’aventure et de survie</a> sous Unity 6.
+            </p>
+          </article>
+          <article>
+            <h3>Camping</h3>
+            <p>Quelques jours dehors, loin des écrans, pour profiter de la nature.</p>
+          </article>
+        </div>
+      </section>
+
+      <a class="next" href="quiz.html">
+        <span>Page suivante</span>
+        <!-- strong : texte important -->
+        <strong>Quiz</strong>
+      </a>
+    </main>
+
+    <!-- footer : pied de page -->
+    <footer class="footer">
+      <p>© 2026 Amir Gammar, Sfax</p>
+      <p>Mini-projet de Programmation web I, IIT, 2026–2027</p>
+    </footer>
+  </div>
+</body>
+</html>

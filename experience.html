@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<!-- html : contient toute la page. lang="fr" : la page est en français -->
+<html lang="fr">
+<!-- head : informations pour le navigateur, non affichées dans la page -->
+<head>
+  <!-- meta : réglages de la page : accents, taille de l'écran, description -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- title : nom affiché dans l'onglet du navigateur -->
+  <title>Expérience | Amir Gammar</title>
+  <meta name="description" content="Expérience professionnelle d'Amir Gammar : maintenance et support informatique à l'Office des Céréales, Sfax.">
+  <!-- link : relie la page à l'icône et au fichier CSS -->
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- script : charge le JavaScript. defer : le code attend que la page soit lue -->
+  <script src="js/main.js" defer></script>
+</head>
+<!-- body : tout le contenu visible -->
+<body>
+  <!-- a : lien vers une page, un fichier ou un autre site -->
+  <a class="skip" href="#contenu">Aller au contenu</a>
+
+  <!-- header : en-tête -->
+  <header class="header">
+    <a class="logo" href="index.html">
+      Amir Gammar
+      <!-- small : petit texte secondaire -->
+      <small>Génie informatique, IIT</small>
+    </a>
+    <!-- button : bouton cliquable -->
+    <button class="button menu-button" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+
+    <!-- nav : menu de navigation -->
+    <nav class="menu" id="menu" aria-label="Navigation principale">
+      <!-- aria-current="page" indique la page ouverte -->
+      <!-- ul : liste sans numéros -->
+      <ul class="menu-list">
+        <!-- li : un élément de la liste -->
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="education.html">Formation</a></li>
+        <li><a href="skills.html">Compétences</a></li>
+        <li><a href="experience.html" aria-current="page">Expérience</a></li>
+        <li><a href="events.html">Événements</a></li>
+        <li><a href="courses.html">Cours et projets</a></li>
+        <li><a href="interests.html">Centres d’intérêt</a></li>
+        <li><a href="quiz.html">Quiz</a></li>
+        <li><a href="iit-testimonial.html">Témoignage IIT</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="palestine.html">Palestine</a></li>
+      </ul>
+      <ul class="social">
+        <li>
+          <a href="https://www.linkedin.com/in/amir-gammar-4281093a5/" target="_blank" rel="noopener">
+            <!-- img : image. alt décrit l'image si elle ne s'affiche pas -->
+            <img src="assets/images/icones/linkedin.svg" alt="" width="18" height="18">
+            <!-- span : petit morceau de texte -->
+            <span>LinkedIn</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://github.com/IBenK28" target="_blank" rel="noopener">
+            <img src="assets/images/icones/github.svg" alt="" width="18" height="18">
+            <span>GitHub</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- div : bloc qui regroupe des éléments -->
+  <div class="page">
+    <!-- main : contenu principal, unique dans chaque page -->
+    <main id="contenu">
+      <header class="intro">
+        <!-- h1 : titre principal de la page -->
+        <h1>Expérience</h1>
+        <!-- p : paragraphe -->
+        <p>Une première expérience professionnelle dans la maintenance et le support informatique.</p>
+      </header>
+
+      <!-- section : une partie de la page -->
+      <section class="section job">
+        <!-- article : contenu complet qui se comprend seul -->
+        <article>
+          <!-- h2 : titre d'une partie -->
+          <h2>Office des Céréales</h2>
+          <p class="job-title">Technicien de maintenance et support informatique</p>
+          <p>
+            De juillet à septembre 2022, j’ai occupé un poste de technicien de maintenance
+            et de support informatique à l’Office des Céréales, à Sfax.
+          </p>
+
+          <!-- h3 : sous-titre -->
+          <h3>Objectif</h3>
+          <p>Assurer la maintenance du matériel informatique : ordinateurs, câbles, routeurs et serveurs.</p>
+
+          <h3>Missions</h3>
+          <ul class="list">
+            <li>Veiller au bon fonctionnement du réseau local</li>
+            <li>Assurer la maintenance des ordinateurs</li>
+          </ul>
+
+          <h3>Ce que j’ai appris</h3>
+          <p>La patience, et l’habitude de travailler dans un environnement rapide et très fréquenté.</p>
+        </article>
+
+        <!-- aside : informations à côté du contenu principal -->
+        <aside class="box" aria-label="Fiche du poste">
+          <!-- dl : liste de descriptions -->
+          <dl class="infos">
+            <div>
+              <!-- dt : l'intitulé, par exemple « Lieu » -->
+              <dt>Lieu</dt>
+              <!-- dd : la valeur, par exemple « Sfax » -->
+              <dd>Sfax, Tunisie</dd>
+            </div>
+            <div>
+              <dt>Période</dt>
+              <!-- time : date que le navigateur peut comprendre -->
+              <dd><time datetime="2022-07">Juillet</time> – <time datetime="2022-09">sept. 2022</time></dd>
+            </div>
+            <div>
+              <dt>Domaine</dt>
+              <dd>Maintenance et support informatique</dd>
+            </div>
+            <div>
+              <dt>Document</dt>
+              <dd><a href="assets/cv/Amir_Gammar_CV.pdf" download>Télécharger mon CV</a></dd>
+            </div>
+          </dl>
+        </aside>
+      </section>
+
+      <a class="next" href="events.html">
+        <span>Page suivante</span>
+        <!-- strong : texte important -->
+        <strong>Événements</strong>
+      </a>
+    </main>
+
+    <!-- footer : pied de page -->
+    <footer class="footer">
+      <p>© 2026 Amir Gammar, Sfax</p>
+      <p>Mini-projet de Programmation web I, IIT, 2026–2027</p>
+    </footer>
+  </div>
+</body>
+</html>
